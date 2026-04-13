@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { getCollection } from "astro:content";
+const entries = await getCollection("work", ({ data }) => !data.draft);
+const sorted = entries.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+const description = "Selected projects and lightweight case studies.";
+---
+
+<BaseLayout title="Work" description={description}>
+  <h1>Work</h1>
+  <p class="lede">
+    A small set of projects where I contributed meaningfully to problem framing, UX, and
+    outcomes. Each page is a short case study — context, approach, and result.
+  </p>
+
+  <div class="card-grid two" style="margin-top: var(--space-xl);">
+    {
+      sorted.map((entry) => (
+        <ProjectCard
+          href={`/work/${entry.slug}`}
+          title={entry.data.title}
+          summary={entry.data.summary}
+          role={entry.data.role}
+          tools={entry.data.tools}
+        />
+      ))
+    }
+  </div>
+</BaseLayout>

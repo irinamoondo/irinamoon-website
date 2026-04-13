@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { about } from "../data/site";
+
+const description = about.bio;
+---
+
+<BaseLayout title="About" description={description}>
+  <h1>About</h1>
+  <p class="lede">{about.bio}</p>
+
+  <h2>Background</h2>
+  {about.story.map((p) => <p>{p}</p>)}
+
+  <h2>Interests</h2>
+  <ul class="list-plain">
+    {about.interests.map((item) => <li>{item}</li>)}
+  </ul>
+
+  <h2>Skills</h2>
+  <ul class="list-plain">
+    {about.skills.map((item) => <li>{item}</li>)}
+  </ul>
+
+  <h2>Tools</h2>
+  <div class="pill-row">
+    {about.tools.map((t) => <span class="pill">{t}</span>)}
+  </div>
+</BaseLayout>

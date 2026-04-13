@@ -1,0 +1,11 @@
+---
+import { siteMeta } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <p>
+    © {year} {siteMeta.title}. {siteMeta.tagline}
+  </p>
+</footer>

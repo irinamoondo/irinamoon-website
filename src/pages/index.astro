@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { getCollection } from "astro:content";
+import { home, siteMeta } from "../data/site";
+
+const allWork = await getCollection("work", ({ data }) => !data.draft);
+const featured = allWork
+  .filter((e) => e.data.featured)
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+const allPosts = await getCollection("writing", ({ data }) => !data.draft);
+const latestWriting = allPosts.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+).slice(0, 3);
+---
+
+<BaseLayout title={siteMeta.title} description={siteMeta.defaultDescription}>
+  <h1>{home.headline}</h1>
+  <p class="lede">{home.summary}</p>
+
+  <section class="stack" aria-labelledby="featured-heading">
+    <h2 id="featured-heading" class="section-label">Selected work</h2>
+    <div class="card-grid two">
+      {
+        featured.map((entry) => (
+          <ProjectCard
+            href={`/work/${entry.slug}`}
+            title={entry.data.title}
+            summary={entry.data.summary}
+            role={entry.data.role}
+            tools={entry.data.tools}
+          />
+        ))
+      }
+    </div>
+    <p class="muted">
+      <a href="/work">View all work →</a>
+    </p>
+  </section>
+
+  <section class="stack" aria-labelledby="writing-heading">
+    <h2 id="writing-heading" class="section-label">Latest writing</h2>
+    <ul class="post-list">
+      {
+        latestWriting.map((post) => (
+          <li>
+            <a href={`/writing/${post.slug}`}>{post.data.title}</a>
+            <p class="muted" style="margin: 0.35rem 0 0;">
+              {post.data.description}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="muted">
+      <a href="/writing">Browse writing →</a>
+    </p>
+  </section>
+
+  <section class="cta-block" aria-labelledby="contact-heading">
+    <h2 id="contact-heading" class="section-label">Contact</h2>
+    <p style="margin-bottom: var(--space-md);">{home.contactCta}</p>
+    <a class="button" href="/contact">Get in touch</a>
+  </section>
+</BaseLayout>

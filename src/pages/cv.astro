@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { cv } from "../data/cv";
+import { siteMeta } from "../data/site";
+
+const description = cv.summary;
+---
+
+<BaseLayout title="CV" description={description}>
+  <h1>Curriculum vitae</h1>
+  <p class="lede">{cv.summary}</p>
+
+  <p>
+    <a class="button" href="/cv.pdf" download>Download CV (PDF)</a>
+  </p>
+  <p class="muted" style="font-size: 0.875rem;">
+    Replace <code>public/cv.pdf</code> with your exported resume when ready.
+  </p>
+
+  <section class="cv-block" aria-labelledby="exp-heading">
+    <h2 id="exp-heading">Experience</h2>
+    {
+      cv.experience.map((job) => (
+        <div class="cv-item">
+          <h3>{job.title}</h3>
+          <p class="cv-org">
+            {job.org}
+            {job.location ? ` · ${job.location}` : ""}
+          </p>
+          <p class="cv-dates">
+            {job.start} — {job.end}
+          </p>
+          <ul class="cv-list">
+            {job.highlights.map((h) => (
+              <li>{h}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="cv-block" aria-labelledby="edu-heading">
+    <h2 id="edu-heading">Education</h2>
+    {
+      cv.education.map((e) => (
+        <div class="cv-item">
+          <h3>{e.degree}</h3>
+          <p class="cv-org">
+            {e.school}
+            {e.year ? ` · ${e.year}` : ""}
+          </p>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="cv-block" aria-labelledby="cert-heading">
+    <h2 id="cert-heading">Certifications</h2>
+    <ul class="cv-list">
+      {
+        cv.certifications.map((c) => (
+          <li>
+            <strong>{c.name}</strong>
+            {c.issuer ? ` — ${c.issuer}` : ""}
+            {c.year ? ` (${c.year})` : ""}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="cv-block" aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Skills</h2>
+    <ul class="cv-list">
+      {cv.skills.map((s) => <li>{s}</li>)}
+    </ul>
+  </section>
+
+  <section class="cv-block" aria-labelledby="tools-heading">
+    <h2 id="tools-heading">Tools</h2>
+    <div class="pill-row">
+      {cv.tools.map((t) => <span class="pill">{t}</span>)}
+    </div>
+  </section>
+</BaseLayout>
