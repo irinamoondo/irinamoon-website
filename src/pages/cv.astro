@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { cv } from "../data/cv";
-import { siteMeta } from "../data/site";
 
 const description = cv.summary;
 ---
@@ -10,11 +9,24 @@ const description = cv.summary;
   <h1>Curriculum vitae</h1>
   <p class="lede">{cv.summary}</p>
 
+  {
+    cv.languages && cv.languages.length > 0 && (
+      <section class="cv-block" aria-labelledby="lang-heading">
+        <h2 id="lang-heading">Languages</h2>
+        <ul class="cv-list">
+          {cv.languages.map((lang) => (
+            <li>{lang}</li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
   <p>
     <a class="button" href="/cv.pdf" download>Download CV (PDF)</a>
   </p>
   <p class="muted" style="font-size: 0.875rem;">
-    Replace <code>public/cv.pdf</code> with your exported resume when ready.
+    The downloadable file is <code>public/cv.pdf</code> — replace it when you export an updated CV.
   </p>
 
   <section class="cv-block" aria-labelledby="exp-heading">

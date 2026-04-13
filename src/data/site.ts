@@ -1,57 +1,79 @@
 /**
  * Global site copy and links. Edit here for homepage headline, contact, nav-related text.
+ * Framing follows the “Irina Moon — Product & Customer Success” one-pager.
  */
 export const siteMeta = {
-  title: "Your Name",
-  tagline: "Product thinker · UX-minded · Learning in public",
-  /** Default OG / sharing description */
+  title: "Irina Moon",
+  /** Line under the name in the hero sense (header uses title + short context) */
+  roleLine: "Product & customer success · Barcelona",
+  /** Footer: languages / location hint */
+  footerNote: "ES · CA · EN · FR",
+  tagline: "Barcelona · Open to opportunities · 4+ years experience · ES · CA · EN · FR",
   defaultDescription:
-    "Personal site: work, writing, and CV — product, UX, and product management.",
+    "Irina Moon — from customer success to product. Multilingual professional bridging customer success, project delivery, and product across SaaS, mobility, and cultural industries.",
 };
 
+/** Themes shown as focus areas (homepage / about). */
+export const pillars = [
+  "Product management",
+  "Customer success",
+  "Project coordination",
+  "Account management",
+  "Process design",
+];
+
 export const home = {
-  headline: "I shape products with clarity, care, and evidence.",
+  headline: "From customer success to product.",
   summary:
-    "I work at the intersection of product discovery, user experience, and delivery. I care about problems worth solving, teams that learn fast, and interfaces that respect people’s time. This site is a living record of selected work, short writing, and what I am learning as I grow in product management.",
+    "Multilingual professional with 4+ years bridging customer success, project delivery, and product — across SaaS, mobility, and cultural industries. I bring structure, clarity, and empathy to complex initiatives.",
   contactCta:
-    "If you would like to connect — about a role, a project, or a conversation — I would be glad to hear from you.",
+    "Whether you are looking for someone to align stakeholders, coordinate a product initiative, or bridge the gap between teams — I would love to hear from you.",
 };
 
 export const about = {
-  bio: "I am a product- and UX-oriented professional focused on outcomes, not outputs. I am happiest when research, design, and engineering share the same problem statement.",
+  bio: "Irina Moon is a user- and product-focused professional with experience across SaaS, mobility, and cultural industries.",
   story: [
-    "My path has been shaped by curiosity about how people behave in real contexts, not just in surveys. I have moved from executing features to framing problems, aligning stakeholders, and helping teams decide what not to build.",
-    "I am deliberately deepening my practice in product management: prioritization, discovery, metrics, and narrative — so that good intent turns into durable impact.",
+    "At AirFi, I managed international airline accounts, supported technical onboarding, and coordinated cross-functional projects with Product and Engineering.",
+    "At YEGO, I launched the French support market and was promoted to Claims Manager — building the claims process from scratch, managing insurer relationships, and optimising fraud detection.",
+    "I thrive at the intersection of customer success, project delivery, and process improvement — aligning stakeholders and delivering initiatives that make a measurable impact.",
   ],
+  /** Core vs growing — matches the one-pager skills matrix */
+  skillMatrix: {
+    core: [
+      "Stakeholder alignment",
+      "Cross-functional coordination",
+      "Customer onboarding",
+    ],
+    growing: ["Discovery & user research", "Roadmap & prioritisation"],
+  },
+  languagesShort: ["Spanish", "Catalan", "English", "French"],
   interests: [
-    "Product discovery and validation",
-    "Information architecture and calm interfaces",
-    "Systems thinking in organizations",
-    "Coaching teams toward shared language",
-  ],
-  skills: [
-    "Product discovery",
-    "UX research synthesis",
-    "Roadmapping & prioritization",
-    "Stakeholder communication",
-    "Facilitation & workshops",
+    "Product discovery and customer evidence",
+    "Onboarding and time-to-value",
+    "Process design and documentation",
+    "Collaboration across CS, Product, and Engineering",
   ],
   tools: [
-    "Figma",
-    "Notion / Confluence",
-    "Analytics & event tools",
-    "Spreadsheets & light SQL",
-    "Agile / Kanban rituals",
+    "Jira",
+    "Trello",
+    "Slack",
+    "Notion",
+    "Google Workspace",
+    "AWS S3",
+    "Canva",
+    "Mailchimp",
   ],
 };
 
 export const contact = {
   intro:
-    "The fastest way to reach me is email. You can also find me on LinkedIn and GitHub.",
-  email: "hello@example.com",
-  emailDisplay: "hello@example.com",
-  linkedinUrl: "https://www.linkedin.com/in/your-profile",
+    "Let's work together. Whether you're looking for someone to align stakeholders, coordinate a product initiative, or bridge the gap between teams — I'd love to hear from you.",
+  email: "youngmoondo@gmail.com",
+  emailDisplay: "youngmoondo@gmail.com",
+  phone: "+34618176526",
+  phoneDisplay: "+34 618 176 526",
+  linkedinUrl: "https://www.linkedin.com/in/young-moon-do",
   linkedinLabel: "LinkedIn",
-  githubUrl: "https://github.com/your-username",
+  githubUrl: "https://github.com/irinamoondo",
   githubLabel: "GitHub",
 };

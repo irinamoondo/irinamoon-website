@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { about } from "../data/site";
+import { about, pillars, siteMeta } from "../data/site";
 
 const description = about.bio;
 ---
@@ -9,17 +9,42 @@ const description = about.bio;
   <h1>About</h1>
   <p class="lede">{about.bio}</p>
 
+  <p class="muted" style="font-family: var(--font-ui); margin-bottom: var(--space-lg);">
+    Barcelona · Open to opportunities · 4+ years experience · {siteMeta.footerNote}
+  </p>
+
+  <h2>Focus</h2>
+  <div class="pill-row" style="margin-bottom: var(--space-lg);">
+    {pillars.map((p) => <span class="pill">{p}</span>)}
+  </div>
+
   <h2>Background</h2>
   {about.story.map((p) => <p>{p}</p>)}
+
+  <h2>Skills</h2>
+  <div class="skills-matrix" style="font-family: var(--font-ui); font-size: 0.9375rem;">
+    <div style="margin-bottom: var(--space-md);">
+      <p class="section-label" style="margin-bottom: var(--space-xs);">Core</p>
+      <ul class="list-plain">
+        {about.skillMatrix.core.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+    <div>
+      <p class="section-label" style="margin-bottom: var(--space-xs);">Growing</p>
+      <ul class="list-plain">
+        {about.skillMatrix.growing.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <h2>Languages</h2>
+  <p class="muted" style="font-family: var(--font-ui);">
+    {about.languagesShort.join(" · ")}
+  </p>
 
   <h2>Interests</h2>
   <ul class="list-plain">
     {about.interests.map((item) => <li>{item}</li>)}
-  </ul>
-
-  <h2>Skills</h2>
-  <ul class="list-plain">
-    {about.skills.map((item) => <li>{item}</li>)}
   </ul>
 
   <h2>Tools</h2>

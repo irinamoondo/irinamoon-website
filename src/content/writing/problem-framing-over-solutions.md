@@ -1,10 +1,10 @@
 ---
-title: "Problem framing beats solution brainstorming"
-description: "Why I start with a crisp problem statement before opening the idea floodgates."
+title: "Naming the problem before the fix"
+description: "From support tickets to product conversations — why a shared problem statement matters."
 pubDate: 2026-03-12
-tags: ["product thinking", "discovery"]
+tags: ["customer success", "product thinking"]
 ---
 
-When a room jumps to solutions too early, you get energy without alignment. I have learned to slow down just enough to ask: **what would be true if we succeeded?** and **who is constrained today?**
+When teams jump to fixes too early, you get motion without alignment. In customer-facing roles, I have learned to pause and ask: **what would “fixed” look like for the customer?** and **what signal are we seeing more than once?**
 
-A single paragraph of shared context — customer, constraint, and signal — saves hours of debate. Solutions still matter, but they land better when the problem has a name everyone recognizes.
+A short, agreed description — who is affected, what broke, and what outcome we need — saves hours in Slack threads and keeps Product, Engineering, and CS on the same page.

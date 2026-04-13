@@ -11,6 +11,8 @@ const work = defineCollection({
     featured: z.boolean().optional().default(false),
     order: z.number().optional(),
     draft: z.boolean().optional().default(false),
+    /** Teaser only; detail page shows “coming soon” until you replace content */
+    placeholder: z.boolean().optional().default(false),
   }),
 });
 

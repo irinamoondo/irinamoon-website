@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 const { item } = Astro.props;
 const { Content } = await item.render();
 
-const { title, summary, role, tools, outcome } = item.data;
+const { title, summary, role, tools, outcome, placeholder } = item.data;
 const description = summary;
 ---
 
@@ -23,18 +23,34 @@ const description = summary;
     <h1>{title}</h1>
     <p class="lede">{summary}</p>
 
-    <dl
-      style="font-family: var(--font-ui); font-size: 0.9375rem; margin: var(--space-lg) 0;"
-    >
-      <dt class="muted" style="margin: 0 0 0.25rem;">Role</dt>
-      <dd style="margin: 0 0 var(--space-sm);">{role}</dd>
-      <dt class="muted" style="margin: 0 0 0.25rem;">Tools</dt>
-      <dd style="margin: 0 0 var(--space-sm);">{tools.join(", ")}</dd>
-      <dt class="muted" style="margin: 0 0 0.25rem;">Outcome</dt>
-      <dd style="margin: 0;">{outcome}</dd>
-    </dl>
-
-    <Content />
+    {
+      placeholder ? (
+        <div
+          class="cta-block"
+          style="margin-top: var(--space-lg); max-width: var(--measure-wide);"
+        >
+          <p class="section-label" style="margin-bottom: var(--space-sm);">Status</p>
+          <p style="margin: 0;">
+            This write-up is a <strong>placeholder</strong>. I am preparing the full case study
+            (context, approach, and outcomes) and will publish it here when it is ready.
+          </p>
+        </div>
+      ) : (
+        <>
+          <dl
+            style="font-family: var(--font-ui); font-size: 0.9375rem; margin: var(--space-lg) 0;"
+          >
+            <dt class="muted" style="margin: 0 0 0.25rem;">Role</dt>
+            <dd style="margin: 0 0 var(--space-sm);">{role}</dd>
+            <dt class="muted" style="margin: 0 0 0.25rem;">Tools</dt>
+            <dd style="margin: 0 0 var(--space-sm);">{tools.join(", ")}</dd>
+            <dt class="muted" style="margin: 0 0 0.25rem;">Outcome</dt>
+            <dd style="margin: 0;">{outcome}</dd>
+          </dl>
+          <Content />
+        </>
+      )
+    }
   </article>
 
   <p class="muted" style="margin-top: var(--space-xl);">

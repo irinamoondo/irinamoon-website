@@ -5,14 +5,14 @@ import { getCollection } from "astro:content";
 const entries = await getCollection("work", ({ data }) => !data.draft);
 const sorted = entries.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
-const description = "Selected projects and lightweight case studies.";
+const description = "Selected work and case studies — product, customer success, and delivery.";
 ---
 
 <BaseLayout title="Work" description={description}>
   <h1>Work</h1>
   <p class="lede">
-    A small set of projects where I contributed meaningfully to problem framing, UX, and
-    outcomes. Each page is a short case study — context, approach, and result.
+    Selected projects and case studies. Some entries are <strong>in progress</strong> — I will add
+    full write-ups as I finish them.
   </p>
 
   <div class="card-grid two" style="margin-top: var(--space-xl);">
@@ -24,6 +24,7 @@ const description = "Selected projects and lightweight case studies.";
           summary={entry.data.summary}
           role={entry.data.role}
           tools={entry.data.tools}
+          placeholder={entry.data.placeholder}
         />
       ))
     }

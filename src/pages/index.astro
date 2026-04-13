@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import { getCollection } from "astro:content";
-import { home, siteMeta } from "../data/site";
+import { home, pillars, siteMeta } from "../data/site";
 
 const allWork = await getCollection("work", ({ data }) => !data.draft);
 const featured = allWork
@@ -18,6 +18,11 @@ const latestWriting = allPosts.sort(
 <BaseLayout title={siteMeta.title} description={siteMeta.defaultDescription}>
   <h1>{home.headline}</h1>
   <p class="lede">{home.summary}</p>
+  <div class="pill-row" style="margin-bottom: var(--space-xl); max-width: var(--measure-wide);">
+    {pillars.map((p) => (
+      <span class="pill">{p}</span>
+    ))}
+  </div>
 
   <section class="stack" aria-labelledby="featured-heading">
     <h2 id="featured-heading" class="section-label">Selected work</h2>
@@ -30,6 +35,7 @@ const latestWriting = allPosts.sort(
             summary={entry.data.summary}
             role={entry.data.role}
             tools={entry.data.tools}
+            placeholder={entry.data.placeholder}
           />
         ))
       }

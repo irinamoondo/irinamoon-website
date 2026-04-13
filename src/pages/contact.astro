@@ -14,6 +14,15 @@ const description = contact.intro;
       <strong>Email</strong><br />
       <a href={`mailto:${contact.email}`}>{contact.emailDisplay}</a>
     </li>
+    {
+      contact.phone && (
+        <li style="margin-top: var(--space-md);">
+          <strong>Phone</strong>
+          <br />
+          <a href={`tel:${contact.phone}`}>{contact.phoneDisplay ?? contact.phone}</a>
+        </li>
+      )
+    }
     <li style="margin-top: var(--space-md);">
       <strong>{contact.linkedinLabel}</strong><br />
       <a href={contact.linkedinUrl} rel="noopener noreferrer">{contact.linkedinUrl}</a>

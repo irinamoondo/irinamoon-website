@@ -7,7 +7,10 @@ const isActive = (path: string) =>
 ---
 
 <header class="site-header">
-  <a class="site-title" href="/">{siteMeta.title}</a>
+  <div class="site-brand">
+    <a class="site-title" href="/">{siteMeta.title}</a>
+    <p class="site-role-line muted">{siteMeta.roleLine}</p>
+  </div>
   <nav class="nav" aria-label="Primary">
     <a href="/about" aria-current={isActive("/about") ? "page" : undefined}>About</a>
     <a href="/work" aria-current={isActive("/work") ? "page" : undefined}>Work</a>

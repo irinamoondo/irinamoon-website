@@ -5,18 +5,26 @@ interface Props {
   summary: string;
   role: string;
   tools: string[];
+  placeholder?: boolean;
 }
 
-const { href, title, summary, role, tools } = Astro.props;
+const { href, title, summary, role, tools, placeholder = false } = Astro.props;
 ---
 
 <article class="card">
+  {placeholder && <span class="card-placeholder-badge">Coming soon</span>}
   <a href={href}>
     <h2>{title}</h2>
     <p class="meta-row">{role}</p>
     <p>{summary}</p>
-    <ul class="tag-list" aria-label="Tools">
-      {tools.map((t) => <li>{t}</li>)}
-    </ul>
+    {
+      tools.length > 0 && (
+        <ul class="tag-list" aria-label="Tags">
+          {tools.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      )
+    }
   </a>
 </article>

@@ -1,10 +1,10 @@
 ---
-title: "Calm interfaces as a product principle"
-description: "Density is not the same as clarity. Notes on spacing, hierarchy, and respect for attention."
+title: "Clarity in customer-facing comms"
+description: "Templates, macros, and tone — reducing cognitive load for users under stress."
 pubDate: 2026-02-20
-tags: ["UX", "systems"]
+tags: ["UX", "customer experience"]
 ---
 
-Busy dashboards often confuse **information** with **understanding**. I try to design for scanning: predictable rhythm, generous whitespace, and labels that read like plain language.
+Busy inboxes are not the place for ambiguity. Whether it is chat, email, or a status update after an incident, I try to write so a user can **scan once** and know what happens next.
 
-Small choices — default states, empty states, error copy — signal whether the product respects the user’s time. Calm is not minimal for its own sake; it is **intentional reduction of cognitive tax**.
+Predictable structure (context → next step → timeline) is not bureaucracy — it is respect for someone who may be frustrated or in a hurry. The same discipline applies inside the team: **fewer surprises, clearer owners.**

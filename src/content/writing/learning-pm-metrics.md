@@ -1,10 +1,10 @@
 ---
-title: "What I am learning about PM and metrics"
-description: "Reflections on connecting outcomes to instrumentation without drowning in dashboards."
+title: "From ticket volume to useful signals"
+description: "What I am learning about turning operational data into decisions — without drowning in dashboards."
 pubDate: 2026-01-08
-tags: ["product management", "reflection"]
+tags: ["operations", "reflection"]
 ---
 
-Metrics are a language. I am practicing how to pick **few** measures tied to decisions, narrate change without hero numbers, and admit when data is noisy.
+Support and claims work generates a lot of numbers. I am practicing how to connect **volume, categories, and resolution time** to questions we can actually act on — and when to escalate patterns to Product instead of treating every case as one-off.
 
-The goal is not perfect measurement — it is **shared learning**. I want every chart we keep to answer a question the team agreed matters.
+The goal is not perfect reporting; it is **shared visibility** so we stop debating whether something is “really” a trend.
