@@ -9,11 +9,6 @@ const allWork = await getCollection("work", ({ data }) => !data.draft);
 const featured = allWork
   .filter((e) => e.data.featured && !e.data.placeholder)
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
-
-const allPosts = await getCollection("writing", ({ data }) => !data.draft);
-const latestWriting = allPosts.sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-).slice(0, 3);
 ---
 
 <BaseLayout title={siteMeta.title} description={siteMeta.defaultDescription}>
@@ -75,25 +70,6 @@ const latestWriting = allPosts.sort(
       </section>
     )
   }
-
-  <section class="stack" aria-labelledby="writing-heading">
-    <h2 id="writing-heading" class="section-label">Latest writing</h2>
-    <ul class="post-list">
-      {
-        latestWriting.map((post) => (
-          <li>
-            <a href={`/writing/${post.slug}`}>{post.data.title}</a>
-            <p class="muted" style="margin: 0.35rem 0 0;">
-              {post.data.description}
-            </p>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="muted">
-      <a href="/writing">Browse writing →</a>
-    </p>
-  </section>
 
   <section class="cta-block" aria-labelledby="contact-heading">
     <h2 id="contact-heading" class="section-label">Contact</h2>

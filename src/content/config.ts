@@ -17,16 +17,4 @@ const work = defineCollection({
   }),
 });
 
-const writing = defineCollection({
-  type: "content",
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
-    tags: z.array(z.string()).optional(),
-    draft: z.boolean().optional().default(false),
-  }),
-});
-
-export const collections = { work, writing };
+export const collections = { work };
