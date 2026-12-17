@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 const { item } = Astro.props;
 const { Content } = await item.render();
 
-const { title, summary, role, tools, outcome, placeholder } = item.data;
+const { title, summary, role, tools, outcome, repoUrl, placeholder } = item.data;
 const description = summary;
 ---
 
@@ -47,6 +47,15 @@ const description = summary;
             <dt class="muted" style="margin: 0 0 0.25rem;">Outcome</dt>
             <dd style="margin: 0;">{outcome}</dd>
           </dl>
+          {
+            repoUrl && (
+              <p style="margin: 0 0 var(--space-xl);">
+                <a class="button" href={repoUrl} target="_blank" rel="noopener noreferrer">
+                  View repository on GitHub →
+                </a>
+              </p>
+            )
+          }
           <Content />
         </>
       )

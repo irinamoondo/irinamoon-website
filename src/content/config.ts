@@ -8,6 +8,7 @@ const work = defineCollection({
     role: z.string(),
     tools: z.array(z.string()),
     outcome: z.string(),
+    repoUrl: z.string().url().optional(),
     featured: z.boolean().optional().default(false),
     order: z.number().optional(),
     draft: z.boolean().optional().default(false),
