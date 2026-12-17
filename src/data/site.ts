@@ -1,79 +1,87 @@
 /**
- * Global site copy and links. Edit here for homepage headline, contact, nav-related text.
- * Framing follows the “Irina Moon — Product & Customer Success” one-pager.
+ * Global site copy and links.
  */
 export const siteMeta = {
   title: "Irina Moon",
-  /** Line under the name in the hero sense (header uses title + short context) */
-  roleLine: "Product & customer success · Barcelona",
-  /** Footer: languages / location hint */
-  footerNote: "ES · CA · EN · FR",
-  tagline: "Barcelona · Open to opportunities · 4+ years experience · ES · CA · EN · FR",
+  /** Line under the name in the site header */
+  roleLine: "Customer Success & Product · Arlington, VA",
+  /** Footer context */
+  footerNote: "Arlington, VA · ES · CA · EN · FR",
+  tagline: "Arlington, VA · Authorized to work in the U.S. · 5+ years experience · ES · CA · EN · FR",
   defaultDescription:
-    "Irina Moon — from customer success to product. Multilingual professional bridging customer success, project delivery, and product across SaaS, mobility, and cultural industries.",
+    "Irina Moon (Young Moon Do) — Customer Success and Operations professional with 5+ years of experience across SaaS, mobility, and cultural sectors.",
 };
 
-/** Themes shown as focus areas (homepage / about). */
+/** Focus areas shown as pills on homepage and about page. */
 export const pillars = [
-  "Product management",
-  "Customer success",
-  "Project coordination",
-  "Account management",
-  "Process design",
+  "Customer Success",
+  "Product Management",
+  "Project Management",
+  "Account Management",
+  "Process Improvement",
 ];
 
 export const home = {
   headline: "From customer success to product.",
   summary:
-    "Multilingual professional with 4+ years bridging customer success, project delivery, and product — across SaaS, mobility, and cultural industries. I bring structure, clarity, and empathy to complex initiatives.",
+    "Multilingual Customer Success and Operations professional with 5+ years of experience across SaaS, mobility, and cultural sectors—spanning client success, process improvement, technical onboarding, and B2B account management.",
   contactCta:
-    "Whether you are looking for someone to align stakeholders, coordinate a product initiative, or bridge the gap between teams — I would love to hear from you.",
+    "Whether you are looking for someone to align stakeholders, lead customer onboarding and retention, or bridge Customer Success and Product—I would love to hear from you.",
 };
 
 export const about = {
-  bio: "Irina Moon is a user- and product-focused professional with experience across SaaS, mobility, and cultural industries.",
+  bio: "Irina Moon (Young Moon Do) is a customer- and product-focused professional based in Arlington, VA, with 5+ years of experience across SaaS, mobility, and cultural sectors.",
   story: [
-    "At AirFi, I managed international airline accounts, supported technical onboarding, and coordinated cross-functional projects with Product and Engineering.",
-    "At YEGO, I launched the French support market and was promoted to Claims Manager — building the claims process from scratch, managing insurer relationships, and optimising fraud detection.",
-    "I thrive at the intersection of customer success, project delivery, and process improvement — aligning stakeholders and delivering initiatives that make a measurable impact.",
+    "At AirFi, I owned a portfolio of 10–15 international airline accounts ($1M+ ARR), led end-to-end technical rollouts for inflight digital solutions, and redesigned content and SLA workflows with Engineering, Product, and third-party vendors.",
+    "At YEGO, I started as the first French-market support agent during the Paris launch, scaled multilingual workflows across French cities, and was promoted to Claims Manager—building the French-market insurance claims function from scratch, strengthening fraud detection, and turning customer insights into product improvements.",
+    "Earlier at MagmaCultura, I managed client success, reservations, invoicing, and CRM reporting for CaixaForum and CosmoCaixa educational programs.",
+    "I thrive at the intersection of customer success, project delivery, and process improvement—aligning stakeholders and delivering initiatives that make a measurable impact.",
   ],
-  /** Core vs growing — matches the one-pager skills matrix */
   skillMatrix: {
     core: [
-      "Stakeholder alignment",
-      "Cross-functional coordination",
-      "Customer onboarding",
+      "Account & Stakeholder Management",
+      "Project Management",
+      "Technical Onboarding",
+      "Process Improvement",
+      "Cross-Functional Coordination",
     ],
-    growing: ["Discovery & user research", "Roadmap & prioritisation"],
+    growing: ["Voice of Customer & Discovery", "Roadmap & Prioritization"],
   },
-  languagesShort: ["Spanish", "Catalan", "English", "French"],
+  languagesShort: [
+    "Spanish (Native)",
+    "Catalan (Native)",
+    "English (Full Professional)",
+    "French (Professional Working Proficiency, B2)",
+    "Korean (Elementary)",
+  ],
   interests: [
     "Product discovery and customer evidence",
     "Onboarding and time-to-value",
-    "Process design and documentation",
+    "Process improvement and documentation",
     "Collaboration across CS, Product, and Engineering",
   ],
   tools: [
     "Jira",
     "Trello",
-    "Slack",
     "Notion",
+    "Slack",
     "Google Workspace",
     "AWS S3",
-    "Canva",
+    "Google Analytics",
     "Mailchimp",
+    "Canva",
   ],
 };
 
 export const contact = {
   intro:
-    "Let's work together. Whether you're looking for someone to align stakeholders, coordinate a product initiative, or bridge the gap between teams — I'd love to hear from you.",
+    "Let's work together. Whether you're looking for someone to align stakeholders, coordinate a product initiative, or bridge Customer Success and Product—I'd love to hear from you.",
+  location: "Arlington, VA",
+  workAuth: "Authorized to work in the U.S.",
   email: "youngmoondo@gmail.com",
   emailDisplay: "youngmoondo@gmail.com",
-  phone: "+34618176526",
-  phoneDisplay: "+34 618 176 526",
+  phone: "+16054906960",
+  phoneDisplay: "(605) 490-6960",
   linkedinUrl: "https://www.linkedin.com/in/young-moon-do",
   linkedinLabel: "LinkedIn",
-  githubUrl: "https://github.com/irinamoondo",
-  githubLabel: "GitHub",
 };

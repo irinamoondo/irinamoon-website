@@ -7,26 +7,13 @@ const description = cv.summary;
 
 <BaseLayout title="CV" description={description}>
   <h1>Curriculum vitae</h1>
+  <p class="muted" style="margin-bottom: var(--space-md);">
+    {cv.fullName} · {cv.location} · {cv.workAuth}
+  </p>
   <p class="lede">{cv.summary}</p>
 
-  {
-    cv.languages && cv.languages.length > 0 && (
-      <section class="cv-block" aria-labelledby="lang-heading">
-        <h2 id="lang-heading">Languages</h2>
-        <ul class="cv-list">
-          {cv.languages.map((lang) => (
-            <li>{lang}</li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
-
-  <p>
-    <a class="button" href="/cv.pdf" download>Download CV (PDF)</a>
-  </p>
-  <p class="muted" style="font-size: 0.875rem;">
-    The downloadable file is <code>public/cv.pdf</code> — replace it when you export an updated CV.
+  <p style="margin-bottom: var(--space-xl);">
+    <a class="button" href="/cv.pdf" download="Young_Moon_Do_Resume.pdf">Download CV (PDF)</a>
   </p>
 
   <section class="cv-block" aria-labelledby="exp-heading">
@@ -84,15 +71,28 @@ const description = cv.summary;
 
   <section class="cv-block" aria-labelledby="skills-heading">
     <h2 id="skills-heading">Skills</h2>
-    <ul class="cv-list">
-      {cv.skills.map((s) => <li>{s}</li>)}
-    </ul>
+    <div class="pill-row">
+      {cv.skills.map((s) => <span class="pill">{s}</span>)}
+    </div>
   </section>
 
   <section class="cv-block" aria-labelledby="tools-heading">
-    <h2 id="tools-heading">Tools</h2>
+    <h2 id="tools-heading">Tools &amp; Technical</h2>
     <div class="pill-row">
       {cv.tools.map((t) => <span class="pill">{t}</span>)}
     </div>
   </section>
+
+  {
+    cv.languages && cv.languages.length > 0 && (
+      <section class="cv-block" aria-labelledby="lang-heading">
+        <h2 id="lang-heading">Languages</h2>
+        <ul class="cv-list">
+          {cv.languages.map((lang) => (
+            <li>{lang}</li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 </BaseLayout>

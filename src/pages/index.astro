@@ -3,10 +3,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import { getCollection } from "astro:content";
 import { home, pillars, siteMeta } from "../data/site";
+import { cv } from "../data/cv";
 
 const allWork = await getCollection("work", ({ data }) => !data.draft);
 const featured = allWork
-  .filter((e) => e.data.featured)
+  .filter((e) => e.data.featured && !e.data.placeholder)
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
 const allPosts = await getCollection("writing", ({ data }) => !data.draft);
@@ -18,32 +19,62 @@ const latestWriting = allPosts.sort(
 <BaseLayout title={siteMeta.title} description={siteMeta.defaultDescription}>
   <h1>{home.headline}</h1>
   <p class="lede">{home.summary}</p>
-  <div class="pill-row" style="margin-bottom: var(--space-xl); max-width: var(--measure-wide);">
+  <div class="pill-row" style="margin-bottom: var(--space-lg); max-width: var(--measure-wide);">
     {pillars.map((p) => (
       <span class="pill">{p}</span>
     ))}
   </div>
 
-  <section class="stack" aria-labelledby="featured-heading">
-    <h2 id="featured-heading" class="section-label">Selected work</h2>
+  <div class="pill-row" style="margin-bottom: var(--space-xl); gap: var(--space-sm);">
+    <a class="button" href="/cv">View CV</a>
+    <a class="button" href="/cv.pdf" download="Young_Moon_Do_Resume.pdf">Download CV (PDF)</a>
+  </div>
+
+  <section class="stack" aria-labelledby="experience-heading" style="margin-bottom: var(--space-xl);">
+    <h2 id="experience-heading" class="section-label">Experience</h2>
     <div class="card-grid two">
       {
-        featured.map((entry) => (
-          <ProjectCard
-            href={`/work/${entry.slug}`}
-            title={entry.data.title}
-            summary={entry.data.summary}
-            role={entry.data.role}
-            tools={entry.data.tools}
-            placeholder={entry.data.placeholder}
-          />
+        cv.experience.map((job) => (
+          <div class="card">
+            <p class="meta-row">
+              {job.start} — {job.end}
+            </p>
+            <h3>{job.title}</h3>
+            <p class="muted" style="margin-bottom: var(--space-sm);">
+              {job.org} · {job.location}
+            </p>
+            <p style="margin: 0; font-size: 0.95rem;">{job.highlights[0]}</p>
+          </div>
         ))
       }
     </div>
     <p class="muted">
-      <a href="/work">View all work →</a>
+      <a href="/cv">View full CV, education &amp; skills →</a>
     </p>
   </section>
+
+  {
+    featured.length > 0 && (
+      <section class="stack" aria-labelledby="featured-heading">
+        <h2 id="featured-heading" class="section-label">Selected work</h2>
+        <div class="card-grid two">
+          {featured.map((entry) => (
+            <ProjectCard
+              href={`/work/${entry.slug}`}
+              title={entry.data.title}
+              summary={entry.data.summary}
+              role={entry.data.role}
+              tools={entry.data.tools}
+              placeholder={entry.data.placeholder}
+            />
+          ))}
+        </div>
+        <p class="muted">
+          <a href="/work">View all work →</a>
+        </p>
+      </section>
+    )
+  }
 
   <section class="stack" aria-labelledby="writing-heading">
     <h2 id="writing-heading" class="section-label">Latest writing</h2>

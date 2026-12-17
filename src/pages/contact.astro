@@ -11,6 +11,10 @@ const description = contact.intro;
 
   <ul class="list-plain" style="font-family: var(--font-ui);">
     <li>
+      <strong>Location</strong><br />
+      {contact.location} · {contact.workAuth}
+    </li>
+    <li style="margin-top: var(--space-md);">
       <strong>Email</strong><br />
       <a href={`mailto:${contact.email}`}>{contact.emailDisplay}</a>
     </li>
@@ -26,10 +30,6 @@ const description = contact.intro;
     <li style="margin-top: var(--space-md);">
       <strong>{contact.linkedinLabel}</strong><br />
       <a href={contact.linkedinUrl} rel="noopener noreferrer">{contact.linkedinUrl}</a>
-    </li>
-    <li style="margin-top: var(--space-md);">
-      <strong>{contact.githubLabel}</strong><br />
-      <a href={contact.githubUrl} rel="noopener noreferrer">{contact.githubUrl}</a>
     </li>
   </ul>
 
