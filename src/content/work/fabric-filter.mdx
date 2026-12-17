@@ -1,0 +1,30 @@
+---
+title: "Fabric Filter"
+summary: "A privacy-first Chrome & Safari extension that filters clothing ecommerce grids by fabric composition in real time across 10 US & EU retailers."
+role: "Product & Engineering · Browser Extension"
+tools: ["TypeScript", "Chrome & Safari MV3", "IndexedDB", "Shadow DOM", "Vitest"]
+outcome: "Zero-dependency cross-browser extension supporting 10 major retailers in 4 languages (EN/ES/FR/PT), backed by 29 unit tests."
+featured: true
+order: 0
+placeholder: false
+---
+
+## The Problem
+
+Most major clothing retailers do not provide a reliable filter for fabric composition (such as 100% cotton, linen, or wool while excluding polyester or acrylic). Finding natural-fiber garments usually requires opening dozens of tabs and digging through collapsed care and composition accordions on every product page.
+
+## Product Approach & Key Decisions
+
+- **Real-time grid filtering:** Injects a lightweight, keyboard-accessible control panel (`Alt + F`) onto category pages, lazily resolving visible items as you scroll and immediately dimming or hiding non-matching products.
+- **Garment-part awareness:** Separates **Outer Shell** from **Lining, Filling, and Trim**, so a 100% wool coat is not discarded just because it has a polyester lining (surfacing a clear `Poly lining` pill instead).
+- **3-tier fiber taxonomy:** Normalizes marketing synonyms (*recycled polyester → polyester*, *faux leather → polyurethane*, *spandex → elastane*) into **Natural**, **Semi-synthetic** (viscose, lyocell/Tencel, modal, cupro), and **Synthetic**.
+- **Flexible shopper rules:** Offers quick presets (*Natural + Semi*, *100% Natural*, *Badges Only*), an **Outer shell only** toggle, an **Allow ≤ 5% elastane** stretch toggle, minimum percentage thresholds, and clickable **Include / Exclude** fiber chips.
+- **Transparent hover insights:** Card tooltips display the section-by-section material breakdown alongside eco and quality signals (`GOTS`, `OCS`, `European Flax`, `EcoVero`, `RWS`, `Supima`, and mono-material recyclability notes).
+
+## Architecture & Delivery
+
+- **100% client-side & privacy-first:** Runs entirely in the browser with zero backend servers, zero tracking, and zero external runtime dependencies.
+- **Modular retailer adapters:** Supports **10 major US & EU retailers** (Zara, Massimo Dutti, Mango, H&M, Uniqlo, COS, Pull&Bear, Bershka, Stradivarius, and Gap / Banana Republic) behind a unified 4-method `StoreAdapter` interface.
+- **Multilingual parsing (`EN / ES / FR / PT`):** Auto-detects storefront locale from the URL, DOM, and browser settings to parse localized fiber names and garment sections.
+- **Polite, isolated performance:** Uses `IntersectionObserver` to prioritize items in the viewport, caps concurrent requests with jitter and `429`/`403` backoff, caches parsed compositions locally in **IndexedDB** (14-day TTL), and renders inside a **Shadow DOM** root so host store styles never collide.
+- **Single-codebase cross-browser build:** Compiles one TypeScript codebase via `esbuild` into both a Manifest V3 extension (Chrome & Safari via Xcode) and a standalone Userscript, verified by TypeScript type-checking and 29 Vitest unit tests.

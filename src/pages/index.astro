@@ -55,9 +55,9 @@ const latestWriting = allPosts.sort(
 
   {
     featured.length > 0 && (
-      <section class="stack" aria-labelledby="featured-heading">
+      <section class="stack" aria-labelledby="featured-heading" style="margin-bottom: var(--space-xl);">
         <h2 id="featured-heading" class="section-label">Selected work</h2>
-        <div class="card-grid two">
+        <div class={featured.length > 1 ? "card-grid two" : "card-grid"}>
           {featured.map((entry) => (
             <ProjectCard
               href={`/work/${entry.slug}`}
