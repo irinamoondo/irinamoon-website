@@ -1,14 +1,17 @@
 :root {
   color-scheme: light;
-  --color-bg: #f7f7f5;
+  --color-bg: #faf7f2;
   --color-surface: #ffffff;
-  --color-text: #1c1c1c;
-  --color-muted: #5a5a5a;
-  --color-faint: #8a8a8a;
-  --color-border: #e2e2de;
-  --color-accent: #1c1c1c;
-  --color-accent-hover: #000000;
-  --focus-ring: 2px solid #1c1c1c;
+  --color-tint: #ecf2f7;
+  --color-text: #1e2a36;
+  --color-muted: #576574;
+  --color-faint: #6c7987;
+  --color-border: #e5dfd5;
+  --color-accent: #2c5e8a;
+  --color-accent-hover: #214a6e;
+  --color-warm: #c28463;
+  --color-warm-text: #9c5b3b;
+  --focus-ring: 2px solid #2c5e8a;
   --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     sans-serif;
   --font-body: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
@@ -20,7 +23,7 @@
   --space-2xl: 4.5rem;
   --measure: 42rem;
   --measure-wide: 52rem;
-  --radius: 2px;
+  --radius: 6px;
 }
 
 *,
@@ -145,14 +148,26 @@ a:focus-visible {
 }
 
 .site-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
   color: var(--color-text);
 }
 
+.site-title::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-warm);
+  flex-shrink: 0;
+}
+
 .site-title:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-accent);
 }
 
 .nav {
@@ -168,14 +183,14 @@ a:focus-visible {
 }
 
 .nav a:hover {
-  color: var(--color-text);
+  color: var(--color-accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
 }
 
 .nav a[aria-current="page"] {
-  color: var(--color-text);
-  font-weight: 500;
+  color: var(--color-accent);
+  font-weight: 600;
 }
 
 main {
@@ -214,7 +229,7 @@ main {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-faint);
+  color: var(--color-warm-text);
   margin: 0 0 var(--space-sm);
 }
 
@@ -360,8 +375,9 @@ main {
 .cta-block {
   margin-top: var(--space-xl);
   padding: var(--space-lg);
-  background: var(--color-surface);
+  background: var(--color-tint);
   border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-warm);
   border-radius: var(--radius);
   max-width: var(--measure-wide);
 }
@@ -372,15 +388,30 @@ main {
   font-size: 0.9375rem;
   font-weight: 500;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-accent);
   border-radius: var(--radius);
   background: var(--color-surface);
-  color: var(--color-text);
+  color: var(--color-accent);
   text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
 .button:hover {
-  border-color: var(--color-text);
+  background: var(--color-tint);
+  border-color: var(--color-accent-hover);
+  color: var(--color-accent-hover);
+}
+
+.button.primary {
+  background: var(--color-accent);
+  color: #ffffff;
+  border-color: var(--color-accent);
+}
+
+.button.primary:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: #ffffff;
 }
 
 .button:focus-visible {
@@ -415,7 +446,7 @@ main {
 .cv-org {
   font-family: var(--font-ui);
   font-size: 0.9375rem;
-  color: var(--color-muted);
+  color: var(--color-accent);
   margin: 0 0 var(--space-sm);
 }
 
@@ -444,8 +475,9 @@ main {
 .pill {
   font-family: var(--font-ui);
   font-size: 0.8125rem;
-  padding: 0.2rem 0.55rem;
+  padding: 0.2rem 0.6rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  background: var(--color-surface);
+  background: var(--color-tint);
+  color: var(--color-accent);
 }

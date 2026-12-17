@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" fill="#f7f7f5" stroke="#1c1c1c" stroke-width="1"/>
-  <text x="16" y="21" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#1c1c1c">Y</text>
+  <rect width="32" height="32" rx="6" fill="#FAF7F2" stroke="#2C5E8A" stroke-width="1.5"/>
+  <circle cx="25" cy="7" r="2.2" fill="#C28463"/>
+  <text x="16" y="21" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#1E2A36">IM</text>
 </svg>
