@@ -11,11 +11,10 @@ const description = "Selected work and case studies — product, customer succes
 <BaseLayout title="Work" description={description}>
   <h1>Work</h1>
   <p class="lede">
-    Selected projects and case studies. Some entries are <strong>in progress</strong> — I will add
-    full write-ups as I finish them.
+    Selected projects and case studies spanning product, customer experience, and execution.
   </p>
 
-  <div class="card-grid two" style="margin-top: var(--space-xl);">
+  <div class={sorted.length > 1 ? "card-grid two" : "card-grid"} style="margin-top: var(--space-xl);">
     {
       sorted.map((entry) => (
         <ProjectCard
